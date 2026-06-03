@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora Explicativa</title>
+
+<style>
+body{
+    font-family:Arial, sans-serif;
+    background:#f4f6f9;
+    padding:20px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,.1);
+}
+
+h1{
+    text-align:center;
+}
+
+input, select, button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    background:#007bff;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.resultado{
+    margin-top:20px;
+    padding:15px;
+    background:#f8f9fa;
+    border-radius:10px;
+}
+
+pre{
+    white-space:pre-wrap;
+    font-size:16px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📚 Calculadora Explicativa</h1>
+
+    <input type="number" id="n1" placeholder="Primeiro número">
+
+    <select id="operacao">
+        <option value="+">Adição (+)</option>
+        <option value="-">Subtração (-)</option>
+        <option value="*">Multiplicação (×)</option>
+        <option value="/">Divisão (÷)</option>
+    </select>
+
+    <input type="number" id="n2" placeholder="Segundo número">
+
+    <button onclick="calcular()">Resolver Passo a Passo</button>
+
+    <div class="resultado">
+        <pre id="saida"></pre>
+    </div>
+</div>
+
+<script>
+
+function calcular(){
+
+    let a = Number(document.getElementById('n1').value);
+    let b = Number(document.getElementById('n2').value);
+    let op = document.getElementById('operacao').value;
+
+    let texto = "";
+
+    if(op === "+"){
+        texto += "ADIÇÃO\n\n";
+        texto += "Número 1: " + a + "\n";
+        texto += "Número 2: " + b + "\n\n";
+        texto += "Somando:\n";
+        texto += a + " + " + b + " = " + (a+b) + "\n\n";
+        texto += "Resultado Final = " + (a+b);
+    }
+
+    if(op === "-"){
+        texto += "SUBTRAÇÃO\n\n";
+        texto += a + " - " + b + "\n\n";
+
+        let resultado = a-b;
+
+        texto += "Passo 1: pegar o valor maior.\n";
+        texto += "Passo 2: retirar o valor menor.\n\n";
+        texto += a + " - " + b + " = " + resultado + "\n\n";
+        texto += "Resultado Final = " + resultado;
+    }
+
+    if(op === "*"){
+        texto += "MULTIPLICAÇÃO\n\n";
+
+        texto += a + " × " + b + "\n\n";
+
+        texto += "Somando " + a + " repetidamente:\n\n";
+
+        let soma = 0;
+
+        for(let i=1;i<=b;i++){
+            soma += a;
+            texto += i + "ª vez → " + soma + "\n";
+        }
+
+        texto += "\nResultado Final = " + soma;
+    }
+
+    if(op === "/"){
+
+        if(b === 0){
+            texto = "Não é possível dividir por zero.";
+        }else{
+
+            texto += "DIVISÃO\n\n";
+
+            texto += a + " ÷ " + b + "\n\n";
+
+            let resultado = a / b;
+
+            texto += "Quantas vezes " + b + " cabe dentro de " + a + "?\n\n";
+
+            let resto = a;
+            let contador = 0;
+
+            while(resto >= b){
+                resto -= b;
+                contador++;
+                texto += contador + " vez(es) → sobra " + resto + "\n";
+            }
+
+            texto += "\nQuociente = " + contador;
+            texto += "\nResto = " + resto;
+
+            texto += "\n\nResultado Decimal = " + resultado;
+        }
+    }
+
+    document.getElementById('saida').textContent = texto;
+}
+
+</script>
+
+</body>
+</html>
